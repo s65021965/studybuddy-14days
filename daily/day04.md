@@ -18,6 +18,6 @@
 
 - **What it is & syntax** – A CTE is a temporary, named result set defined with `WITH cte_name (…) AS ( … )` that can be treated like a regular table inside the same SQL statement.  
 
-- **How it works** – The query inside the CTE runs first, materialising rows in `cte_name`; you then query, join, INSERT, UPDATE or DELETE from it, and the CTE disappears after that statement finishes.  
+- **How it works** – A CTE is a named subquery that exists only for that statement. Depending on the database and query, it may be materialised or merged into the main query.
 
 - **Why use it** – CTEs make complex queries easier to read, let you reuse a sub‑query without duplication, and (when self‑referencing) enable recursive operations such as hierarchy traversal.
