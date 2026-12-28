@@ -1,9 +1,13 @@
+from pathlib import Path
+
 import streamlit as st
 from langchain_core.messages import AIMessage, HumanMessage
 
-from studybuddy.chains import explain_chain, make_flashcards
+from studybuddy.chains import explain_chain, make_flashcards, summarise_chain
 from studybuddy.chat import PERSONA, chat
+from studybuddy.loaders import load_all
 
+DATA_DIR = Path(__file__).resolve().parent / "data"
 KEEP_LAST = 10  # messages sent along with the persona
 
 st.set_page_config(page_title="StudyBuddy", page_icon="📚")
@@ -31,6 +35,7 @@ with st.sidebar:
     level = st.selectbox("Level", ["school", "college", "professional"], index=1)
     explain = st.button("Explain")
     flashcards = st.button("Flashcards")
+    summarise = st.button("Summarise my notes")
     if st.button("Clear chat"):
         st.session_state.history = [PERSONA]
         st.session_state.screen = []
@@ -47,6 +52,13 @@ elif explain or flashcards:
                 cards = make_flashcards(topic).cards
                 answer = "\n\n".join(f"**Q:** {c.question}  \n**A:** {c.answer}" for c in cards)
                 remember(f"Flashcards on {topic}", answer)
+    except Exception as error:
+        st.error(f"Something went wrong: {error}")
+
+if summarise:
+    try:
+        with st.spinner("Reading your notes..."):
+            remember("Summarise my notes", summarise_chain.invoke(load_all(DATA_DIR)))
     except Exception as error:
         st.error(f"Something went wrong: {error}")
 

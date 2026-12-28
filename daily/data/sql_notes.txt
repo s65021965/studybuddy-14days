@@ -1,0 +1,9 @@
+SQL study notes
+ 
+A JOIN combines rows from two tables using a matching condition. A LEFT JOIN keeps every row of the left table.
+ 
+Check the grain before using SUM: joining one order to many items repeats the order amount.
+ 
+A window function calculates across related rows without collapsing them. RANK leaves gaps after ties; DENSE_RANK does not.
+ 
+A CTE is a named subquery that exists only for one statement.
