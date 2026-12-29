@@ -1,4 +1,4 @@
-# Day 9 � Document Chunking and Vector Embeddings
+# Day 9  Document Chunking and Vector Embeddings
 
 ## Objective
 Explore document chunking, embeddings and semantic similarity.
